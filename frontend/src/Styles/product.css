@@ -1,0 +1,128 @@
+.product-detail {
+  width: min(100% - 40px, 1100px);
+  margin: clamp(24px, 5vw, 56px) auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #f97316;
+  text-decoration: none;
+}
+
+.product-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(20px, 4vw, 36px);
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 24%);
+}
+
+.product-detail-image {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 42vw, 500px);
+  min-width: 0;
+  padding: 20px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f4f4f5;
+  box-sizing: border-box;
+}
+
+.product-detail-info {
+  min-width: 0;
+}
+
+.product-detail-info h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.product-detail-info .product-price {
+  margin: 20px 0;
+  color: #ea580c;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.product-detail-info p:not(.product-price) {
+  color: #d4d4d8;
+  line-height: 1.7;
+}
+
+.product-detail-info button {
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.product-detail-info button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(234 88 12 / 28%);
+}
+
+.product-detail-info button:focus-visible {
+  outline: 3px solid rgb(249 115 22 / 35%);
+  outline-offset: 3px;
+}
+
+.product-detail-info button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.quantity-selector button {
+  width: 36px;
+  padding: 8px;
+}
+
+.quantity-selector span {
+  min-width: 20px;
+  text-align: center;
+  color: #000;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .product-detail {
+    width: calc(100% - 32px);
+    margin: 24px auto;
+  }
+
+  .product-detail-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .product-detail-image {
+    height: min(75vw, 360px);
+    min-height: 220px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-detail-info button {
+    transition: none;
+  }
+}
