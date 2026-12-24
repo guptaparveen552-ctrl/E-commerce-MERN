@@ -1,0 +1,653 @@
+{
+  "info": {
+    "_postman_id": "47e91401-668e-4533-bf53-563ef927c05b",
+    "name": "quickshop-MERN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60858067",
+    "_collection_link": "https://go.postman.co/collection/60858067-47e91401-668e-4533-bf53-563ef927c05b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AUTH",
+      "item": [
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"mail@gmail.com\",\"password\":\"pass123\"}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/auth/login",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADMIN -- GET ALL USERS",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0ush}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{endpoint}}/auth/users",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"parveen\",\"email\":\"mail@gmail.com\",\"password\":\"pass123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/auth/register",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{endpoint}}/",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PRODUCT",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{endpoint}}/products/6b2298e9f2b90db7cf51a55a",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "products",
+                "6b2298e9f2b90db7cf51a55a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get oNE Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{endpoint}}/products/",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "products",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ADMIN -- Create new product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_07k2}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Product Name",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Product Description",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "79999",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "mobile",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/parveen gupta/OneDrive/사진/Screenshots/Screenshot 2026-12-15 203436.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products"
+              ]
+            },
+            "description": "Generated from cURL: curl.exe -X POST \"http://localhost:3000/product\" ^\n  -H \"Authorization: Bearer YOUR_ADMIN_TOKEN\" ^\n  -F \"name=iPhone 15\" ^\n  -F \"description=Latest iPhone model\" ^\n  -F \"price=79999\" ^\n  -F \"category=mobile\" ^\n  -F \"stock=10\" ^\n  -F \"image=@C:\\path\\to\\image.jpg\""
+          },
+          "response": []
+        },
+        {
+          "name": "AADMIN -- Delete Single Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0olq}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_JWT"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Updated product name",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "29.99",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Electronics",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "10",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/products/6b236b9b702c28bf9c9468e4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products",
+                "6b236b9b702c28bf9c9468e4"
+              ]
+            },
+            "description": "Generated from cURL: curl --location --request PUT \"http://localhost:3000/products/PRODUCT_ID\" \\\n  --header \"Authorization: Bearer YOUR_ADMIN_JWT\" \\\n  --form \"name=Updated product name\" \\\n  --form \"description=Updated description\" \\\n  --form \"price=29.99\" \\\n  --form \"category=Electronics\" \\\n  --form \"stock=10\" \\\n  --form \"image=@C:\\path\\to\\image.jpg\""
+          },
+          "response": []
+        },
+        {
+          "name": "AADMIN -- Edit Single Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0376}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_JWT"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "iphone",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "50000",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Electronics",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/parveen gupta/OneDrive/사진/Screenshots/Screenshot 2026-12-14 202043.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/products/6b236b9b702c28bf9c9468e4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "products",
+                "6b236b9b702c28bf9c9468e4"
+              ]
+            },
+            "description": "Generated from cURL: curl --location --request PUT \"http://localhost:3000/products/PRODUCT_ID\" \\\n  --header \"Authorization: Bearer YOUR_ADMIN_JWT\" \\\n  --form \"name=Updated product name\" \\\n  --form \"description=Updated description\" \\\n  --form \"price=29.99\" \\\n  --form \"category=Electronics\" \\\n  --form \"stock=10\" \\\n  --form \"image=@C:\\path\\to\\image.jpg\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ORDER",
+      "item": [
+        {
+          "name": "ADMIN -- Get All Orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0dv3}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/order/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "order",
+                ""
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:3000/order/\" ^\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"totalAmount\\\":1499.00,\\\"paymentId\\\":\\\"pay_demo123\\\",\\\"address\\\":{\\\"fullName\\\":\\\"John Doe\\\",\\\"street\\\":\\\"Main Road\\\",\\\"city\\\":\\\"Delhi\\\",\\\"postalCode\\\":\\\"110001\\\",\\\"country\\\":\\\"India\\\"},\\\"items\\\":[{\\\"productId\\\":\\\"YOUR_PRODUCT_ID\\\",\\\"quantity\\\":2,\\\"price\\\":749.50}]}\""
+          },
+          "response": []
+        },
+        {
+          "name": "ADMIN -- Update Order Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0p4x}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\":\"shipping\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/order/6b2408af8a28ddd1b4d83769/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "order",
+                "6b2408af8a28ddd1b4d83769",
+                "status"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:3000/order/\" ^\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"totalAmount\\\":1499.00,\\\"paymentId\\\":\\\"pay_demo123\\\",\\\"address\\\":{\\\"fullName\\\":\\\"John Doe\\\",\\\"street\\\":\\\"Main Road\\\",\\\"city\\\":\\\"Delhi\\\",\\\"postalCode\\\":\\\"110001\\\",\\\"country\\\":\\\"India\\\"},\\\"items\\\":[{\\\"productId\\\":\\\"YOUR_PRODUCT_ID\\\",\\\"quantity\\\":2,\\\"price\\\":749.50}]}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get MyOrder",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0p4x}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/order/myOrder",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "order",
+                "myOrder"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:3000/order/\" ^\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"totalAmount\\\":1499.00,\\\"paymentId\\\":\\\"pay_demo123\\\",\\\"address\\\":{\\\"fullName\\\":\\\"John Doe\\\",\\\"street\\\":\\\"Main Road\\\",\\\"city\\\":\\\"Delhi\\\",\\\"postalCode\\\":\\\"110001\\\",\\\"country\\\":\\\"India\\\"},\\\"items\\\":[{\\\"productId\\\":\\\"YOUR_PRODUCT_ID\\\",\\\"quantity\\\":2,\\\"price\\\":749.50}]}\""
+          },
+          "response": []
+        },
+        {
+          "name": "PLACE ORDER",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0olq}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"totalAmount\":1499.00,\"paymentId\":\"pay_demo123\",\"address\":{\"fullName\":\"John Doe\",\"street\":\"Main Road\",\"city\":\"Delhi\",\"postalCode\":\"110001\",\"country\":\"India\"},\"items\":[{\"productId\":\"YOUR_PRODUCT_ID\",\"quantity\":2,\"price\":749.50}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/order/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "order",
+                ""
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:3000/order/\" ^\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"totalAmount\\\":1499.00,\\\"paymentId\\\":\\\"pay_demo123\\\",\\\"address\\\":{\\\"fullName\\\":\\\"John Doe\\\",\\\"street\\\":\\\"Main Road\\\",\\\"city\\\":\\\"Delhi\\\",\\\"postalCode\\\":\\\"110001\\\",\\\"country\\\":\\\"India\\\"},\\\"items\\\":[{\\\"productId\\\":\\\"YOUR_PRODUCT_ID\\\",\\\"quantity\\\":2,\\\"price\\\":749.50}]}\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ANALYTICS",
+      "item": [
+        {
+          "name": "ADMIN -- ANALYTICS",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0dv3}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/analytics/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "analytics",
+                ""
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"http://localhost:3000/order/\" ^\n  -H \"Authorization: Bearer YOUR_JWT_TOKEN\" ^\n  -H \"Content-Type: application/json\" ^\n  -d \"{\\\"totalAmount\\\":1499.00,\\\"paymentId\\\":\\\"pay_demo123\\\",\\\"address\\\":{\\\"fullName\\\":\\\"John Doe\\\",\\\"street\\\":\\\"Main Road\\\",\\\"city\\\":\\\"Delhi\\\",\\\"postalCode\\\":\\\"110001\\\",\\\"country\\\":\\\"India\\\"},\\\"items\\\":[{\\\"productId\\\":\\\"YOUR_PRODUCT_ID\\\",\\\"quantity\\\":2,\\\"price\\\":749.50}]}\""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "endpoint",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_0dv3",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0p4x",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0olq",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0376",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_07k2",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ush",
+      "secret": true
+    }
+  ]
+}
