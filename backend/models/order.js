@@ -2,11 +2,11 @@ const mongoose = require('mongoose');
 
 const orderSchema = mongoose.Schema({
   userId: {type: mongoose.Schema.Types.ObjectId, ref:'User', require:'true'},
-  items :{
+  items: [{
     productId: {type: mongoose.Schema.Types.ObjectId, ref:'Product', require:'true'},
     quantity : {type: Number, require:'true', min:1},
     price: {type:Number, require:'true'}
-  },
+  }],
   totalAmount: {type:Number, require:'true'},
   address: {
     fullName: {type: String, require:'true'},

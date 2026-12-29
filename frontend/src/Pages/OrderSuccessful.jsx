@@ -11,11 +11,14 @@ const OrderSuccessful = () => {
             <path d="M5 12.5l4.2 4L19 7" />
           </svg>
         </div>
-        <p className="order-success-eyebrow">Order confirmed</p>
+        <div>
+          <p className="order-success-eyebrow">Order confirmed</p>
         <h1 id="order-success-title">Thank you for your purchase!</h1>
         <p className="order-success-message">
           Your order has been placed successfully. We will send you updates as it is processed.
         </p>
+        
+        </div>
         <div className="order-success-actions">
           <Link className="btn" to="/">Continue Shopping</Link>
           <Link className="order-success-link" to="/cart">View Cart</Link>

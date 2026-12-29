@@ -1,13 +1,30 @@
 const Order = require("../models/order");
+const Product = require("../models/product"); // NEW
 const sendEmail = require("../utils/sendEmail");
 
 //CREATE NEW ORDER
 const addOrderItems = async (req, res, next) => {
+  const reduced = []; // NEW
   try {
     const { totalAmount, paymentId, address, items } = req.body;
     if (items && items.length === 0) {
-      res.status(400).json({ message: "no items order" });
+      return res.status(400).json({ message: "no items order" });
     } else {
+      // NEW: reduce stock
+      for (const item of items || []) {
+        const updated =
+          item.quantity > 0 &&
+          (await Product.findOneAndUpdate(
+            { _id: item.productId, stock: { $gte: item.quantity } }, //$gte means quantity is avalble as requrement or not
+            { $inc: { stock: -item.quantity } } //$inc with a minus value subtracts from stock.
+          ));
+        if (!updated) {
+          await restoreStock(reduced);
+          return res.status(400).json({ message: "Not enough stock" });
+        }
+        reduced.push(item);
+      }
+
       const order = new Order({
         userId: req.user._id,
         totalAmount,
@@ -16,6 +33,7 @@ const addOrderItems = async (req, res, next) => {
         items,
       });
       const createdOrder = await order.save();
+      reduced.length = 0; // NEW: order saved, keep the new stock
 
       // Send Order Confirmation Email
       const message = `
@@ -27,17 +45,33 @@ const addOrderItems = async (req, res, next) => {
         <p>Thank you for shopping with ShopNest!</p>
       `;
 
-      await sendEmail({
-        email: req.user.email,
-        subject: "QuickShop Order Confirmation",
-      });
+      try {
+        await sendEmail(
+          req.user.email,
+          "QuickShop Order Confirmation",
+          message
+        );
+      } catch (emailError) {
+        console.error("Order confirmation email failed:", emailError);
+      }
 
       res.status(201).json(createdOrder);
     }
   } catch (error) {
+    await restoreStock(reduced); // NEW
     res.status(500).json({ message: error.message });
   }
 };
+
+// NEW: add stock back if the order fails
+async function restoreStock(items) {
+  for (const item of items) {
+    await Product.updateOne(
+      { _id: item.productId },
+      { $inc: { stock: item.quantity } }
+    );
+  }
+}
 
 const getMyOrder = async (req, res, next) => {
   try {
@@ -53,7 +87,6 @@ const getOrders = async (req, res, next) => {
     const orders = await Order.find({}).populate("userId", "id name");
     res.json(orders);
   } catch (error) {
-    
     res.status(500).json({ message: error.message });
   }
 };

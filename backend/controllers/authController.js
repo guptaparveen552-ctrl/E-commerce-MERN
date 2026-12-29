@@ -40,6 +40,7 @@ const registerUser = async (req,res,next)=>{
     
   }
   catch(err){
+    console.error('Registration failed:', err);
     return res.status(500).json({message:'server error'});
   }
 };
